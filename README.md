@@ -9,10 +9,13 @@ A single-page Hebrew (RTL) e-commerce website for **Flow Mama** — a premium nu
 ## Product
 
 - **Name:** חזיית הנקה Flow Mama
-- **Price:** ₪250 + delivery
+- **Price:** ₪250 + delivery | Bundle of two (each with its own color + size): ₪440 + delivery
 - **Colors:** Gray, White, Yellow (banana) — size L not available in White
 - **Sizes:** M, L, XL
 - **Delivery:** Self pickup free (total ₪250 — Jerusalem, Mevasseret Zion, Tal Shahar) | Collection point ₪20 (total ₪270) | Home delivery ₪45 (total ₪295)
+
+- **Sizing:** order by current shirt size (M 38–40, L 40–42, XL 42–44), and buy only after the birth
+- **Exchanges / returns:** size exchange — customer pays shipping; return — no shipping fee
 
 ---
 
@@ -103,7 +106,8 @@ git push origin main
 - **RLS:** Enabled — anon users can `INSERT` only; `SELECT` requires authentication
 - **Orders table columns:** `name`, `phone`, `email`, `delivery_type`, `address`, `city`, `postal`, `pickup_location`, `color`, `size`, `total_price`, `status`, `created_at`
 - **`delivery_type` values:** `נקודת איסוף`, `משלוח לבית`, or `איסוף עצמי` (self pickup — location stored in `pickup_location`)
-- **Heads-up for developers:** in the `index.html` JS, `deliveryType === 'pickup'` means **home delivery**, `'shipping'` means collection point, and `'selfpickup'` means self pickup. Prices are hardcoded in several functions — change them together.
+- **Heads-up for developers:** in the `index.html` JS, `deliveryType === 'pickup'` means **home delivery**, `'shipping'` means collection point, and `'selfpickup'` means self pickup. Totals come from `PRODUCT_PRICES` + `DELIVERY_PRICES`; the prices written in the HTML (and the JSON-LD) must be updated alongside them.
+- **Bundle orders** are one row: `color` = `gray + white`, `size` = `M + XL` (same order), `total_price` = bundle + delivery.
 
 ---
 

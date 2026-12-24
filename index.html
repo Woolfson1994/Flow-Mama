@@ -514,11 +514,20 @@
     .size-btn:active { transform: scale(0.96); }
     .size-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
     .size-btn.size-hidden { display: none !important; }
-    .size-guide-link { font-size: 0.78rem; color: rgba(42,75,124,0.75); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; padding: 0.2rem 0; border-radius: 4px; transition: color 0.2s var(--ease-io); }
-    .size-guide-link:hover { color: var(--navy); }
-    .size-guide-link:active { color: var(--navy-dark); }
-    .size-guide-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
-    #size-guide { background: rgba(255,255,255,0.55); border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 0.9rem 1.1rem; font-size: 0.8rem; line-height: 1.8; color: rgba(74,63,53,0.85); margin-bottom: 1rem; }
+    #size-guide { background: rgba(255,255,255,0.7); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.2rem 1.3rem; margin-bottom: 1.6rem; color: var(--ink); }
+    .guide-title { font-family: 'Frank Ruhl Libre', serif; font-size: 1.3rem; font-weight: 500; color: var(--navy); line-height: 1.3; margin-bottom: 0.6rem; }
+    .guide-list { list-style: disc; padding-inline-start: 1.15rem; font-size: 0.95rem; line-height: 1.65; }
+    .guide-list li + li { margin-top: 0.35rem; }
+    .guide-list strong { color: var(--navy); font-weight: 600; }
+    .size-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+    .size-table th, .size-table td { padding: 0.5rem 0.25rem; text-align: start; border-top: 1px solid var(--line-soft); font-weight: 400; }
+    .size-table thead th { border-top: 0; font-size: 0.8rem; color: #6F6053; }
+    .size-table tbody th { font-weight: 600; color: var(--navy); }
+    .returns-card { margin-top: 1.4rem; padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: var(--r-md); scroll-margin-top: 6rem; }
+    .item-title { font-family: 'Frank Ruhl Libre', serif; font-size: 1.3rem; font-weight: 500; color: var(--navy); margin-bottom: 1.1rem; }
+    .item-size { margin-top: 1.5rem; }
+    #modal-color-dot, #modal-color-dot-b, #modal-color-dot2, #modal-color-dot2-b { flex-shrink: 0; box-shadow: 0 0 0 1px rgba(42,75,124,0.25); }
+    .delivery-btn .save { display: block; font-size: 0.8rem; font-weight: 400; color: var(--gold-deep); }
 
     .delivery-list { display: grid; gap: 0.6rem; }
     .delivery-btn {
@@ -990,39 +999,73 @@
           <div style="padding-bottom:1.6rem;">
             <p class="eyebrow">חזיית הנקה</p>
             <h3 class="h-display buy-title">Flow Mama</h3>
-            <p class="buy-price">₪250</p>
+            <p class="buy-price" id="buy-price">₪250</p>
           </div>
 
-          <!-- Color selector -->
+          <!-- Package: single bra or bundle of two -->
           <div class="opt-group">
-            <label class="opt-label">
-              צבע: <span id="selected-color-label"></span>
-            </label>
+            <p class="opt-label">כמות</p>
+            <div class="delivery-list">
+              <button type="button" class="delivery-btn package-btn active" data-qty="1" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span class="lbl">חזייה אחת</span> <span class="amt">₪250</span></button>
+              <button type="button" class="delivery-btn package-btn" data-qty="2" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">מארז שתי חזיות <span class="save">חיסכון של ₪60</span></span> <span class="amt">₪440</span></button>
+            </div>
+          </div>
+
+          <!-- Size guide -->
+          <div id="size-guide">
+            <h4 class="guide-title">איך בוחרים מידה?</h4>
+            <ul class="guide-list">
+              <li><strong>מזמינות לפי מידת החולצה הנוכחית שלך</strong>, זו שאת לובשת היום.</li>
+              <li><strong>קונות רק אחרי הלידה</strong>, ולא במהלך ההיריון.</li>
+            </ul>
+            <table class="size-table">
+              <thead><tr><th scope="col">מידת החזייה</th><th scope="col">מידת החולצה שלך</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">M</th><td><bdi dir="ltr">38–40</bdi></td></tr>
+                <tr><th scope="row">L</th><td><bdi dir="ltr">40–42</bdi></td></tr>
+                <tr><th scope="row">XL</th><td><bdi dir="ltr">42–44</bdi></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bra 1: color + size -->
+          <div class="opt-group" id="bra-1">
+            <p class="item-title hidden" id="item-title-1">חזייה ראשונה</p>
+            <p class="opt-label">צבע: <span id="selected-color-label"></span></p>
             <div class="flex gap-4 items-center flex-wrap">
-              <button class="swatch-btn" data-color="gray" data-color-label="אפור עם תחרה שחורה" aria-label="אפור עם תחרה שחורה" style="background:#9A9A9A; border:1px solid #8a8a8a;"></button>
-              <button class="swatch-btn" data-color="white" data-color-label="לבן עם תחרה לבנה" aria-label="לבן עם תחרה לבנה" style="background:#F5F0EC; border:1px solid #d8cfc8;"></button>
-              <button class="swatch-btn" data-color="yellow" data-color-label="צהוב בננה קלאסי" aria-label="צהוב בננה קלאסי" style="background:#F5DC5A; border:1px solid #e8cc2a;"></button>
+              <button type="button" class="swatch-btn" data-item="0" data-color="gray" aria-label="אפור עם תחרה שחורה" style="background:#9A9A9A; border:1px solid #8a8a8a;"></button>
+              <button type="button" class="swatch-btn" data-item="0" data-color="white" aria-label="לבן עם תחרה לבנה" style="background:#F5F0EC; border:1px solid #d8cfc8;"></button>
+              <button type="button" class="swatch-btn" data-item="0" data-color="yellow" aria-label="צהוב בננה קלאסי" style="background:#F5DC5A; border:1px solid #e8cc2a;"></button>
             </div>
             <p id="color-error" class="field-error">יש לבחור צבע</p>
-          </div>
 
-          <!-- Size selector -->
-          <div class="opt-group">
-            <div class="flex items-baseline justify-between">
-              <label class="opt-label">מידה</label>
-              <button type="button" class="size-guide-link" onclick="document.getElementById('size-guide').classList.toggle('hidden')">מדריך מידות</button>
-            </div>
-            <!-- Size guide -->
-            <div id="size-guide" class="hidden">
-              <strong class="text-navy">מדריך מידות:</strong><br>
-              M — מידה 38–40 · L — מידה 40–42 · XL — מידה 42–44
-            </div>
+            <p class="opt-label item-size">מידה</p>
             <div class="flex gap-3 flex-wrap">
-              <button class="size-btn" data-size="M">M</button>
-              <button class="size-btn" data-size="L">L</button>
-              <button class="size-btn" data-size="XL">XL</button>
+              <button type="button" class="size-btn" data-item="0" data-size="M">M</button>
+              <button type="button" class="size-btn" data-item="0" data-size="L">L</button>
+              <button type="button" class="size-btn" data-item="0" data-size="XL">XL</button>
             </div>
             <p id="size-error" class="field-error">יש לבחור מידה</p>
+          </div>
+
+          <!-- Bra 2: color + size -->
+          <div class="opt-group hidden" id="bra-2">
+            <p class="item-title">חזייה שנייה</p>
+            <p class="opt-label">צבע: <span id="selected-color-label-2"></span></p>
+            <div class="flex gap-4 items-center flex-wrap">
+              <button type="button" class="swatch-btn" data-item="1" data-color="gray" aria-label="אפור עם תחרה שחורה" style="background:#9A9A9A; border:1px solid #8a8a8a;"></button>
+              <button type="button" class="swatch-btn" data-item="1" data-color="white" aria-label="לבן עם תחרה לבנה" style="background:#F5F0EC; border:1px solid #d8cfc8;"></button>
+              <button type="button" class="swatch-btn" data-item="1" data-color="yellow" aria-label="צהוב בננה קלאסי" style="background:#F5DC5A; border:1px solid #e8cc2a;"></button>
+            </div>
+            <p id="color-error-2" class="field-error">יש לבחור צבע</p>
+
+            <p class="opt-label item-size">מידה</p>
+            <div class="flex gap-3 flex-wrap">
+              <button type="button" class="size-btn" data-item="1" data-size="M">M</button>
+              <button type="button" class="size-btn" data-item="1" data-size="L">L</button>
+              <button type="button" class="size-btn" data-item="1" data-size="XL">XL</button>
+            </div>
+            <p id="size-error-2" class="field-error">יש לבחור מידה</p>
           </div>
 
           <!-- Delivery options -->
@@ -1052,6 +1095,15 @@
               </a>
               <p class="font-body text-xs text-center text-muted">התשלום יתואם עמך לאחר קבלת ההזמנה, או ב-BIT כבר בזמן ההזמנה</p>
             </div>
+          </div>
+
+          <!-- Exchange & return policy -->
+          <div id="returns" class="returns-card">
+            <h4 class="guide-title">החלפות והחזרות</h4>
+            <ul class="guide-list">
+              <li><strong>החלפת מידה:</strong> אפשרית, בתוספת דמי משלוח.</li>
+              <li><strong>החזרה:</strong> ללא דמי משלוח.</li>
+            </ul>
           </div>
         </div>
 
@@ -1085,6 +1137,7 @@
             <a href="#story"   class="footer-link">אודות</a>
             <a href="#product" class="footer-link">החזייה</a>
             <a href="#buy"     class="footer-link">לרכישה</a>
+            <a href="#returns" class="footer-link">החלפות והחזרות</a>
           </nav>
         </div>
 
@@ -1138,6 +1191,7 @@
           <h2 class="font-display text-2xl text-navy font-medium">השלמת הזמנה</h2>
           <div id="order-summary-header" class="flex items-center gap-2 mt-1">
             <span id="modal-color-dot" class="w-3 h-3 rounded-full inline-block" style="background:#9A9A9A;"></span>
+            <span id="modal-color-dot-b" class="w-3 h-3 rounded-full inline-block hidden" style="display:none;background:#9A9A9A;"></span>
             <span id="modal-summary-text" class="font-body text-xs text-muted"></span>
           </div>
         </div>
@@ -1219,6 +1273,7 @@
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <span id="modal-color-dot2" class="w-5 h-5 rounded-full inline-block border border-cream-dark" style="background:#9A9A9A;"></span>
+              <span id="modal-color-dot2-b" class="w-5 h-5 rounded-full inline-block hidden border border-cream-dark" style="display:none;background:#9A9A9A;"></span>
               <div>
                 <p class="font-body text-sm font-medium text-navy" id="modal-product-label">Flow Mama Nursing Bra</p>
                 <p class="font-body text-xs text-muted" id="modal-variant-label">—</p>
@@ -1319,9 +1374,24 @@
     'use strict';
 
     // ── State ──────────────────────────────────────────
-    let selectedColor    = null;
-    let selectedSize     = null;
+    // One entry per bra; the second is only used when qty === 2 (bundle).
+    const selections     = [{ color: null, size: null }, { color: null, size: null }];
+    let qty              = 1;
+    let shownColor       = null;
     let deliveryType     = 'shipping';
+
+    // Prices in ₪ — the single source for every total in this script.
+    const PRODUCT_PRICES  = { 1: 250, 2: 440 };
+    // Reminder: 'pickup' = home delivery, 'shipping' = collection point.
+    const DELIVERY_PRICES = { pickup: 45, shipping: 20, selfpickup: 0 };
+    const DELIVERY_LABELS = { pickup: 'משלוח לבית', shipping: 'נקודת איסוף', selfpickup: 'איסוף עצמי' };
+
+    const orderTotal  = () => PRODUCT_PRICES[qty] + DELIVERY_PRICES[deliveryType];
+    const chosenBras  = () => selections.slice(0, qty);
+    const allChosen   = () => chosenBras().every(b => b.color && b.size);
+    const productName = () => qty === 2 ? 'מארז שתי חזיות Flow Mama' : 'חזיית הנקה Flow Mama';
+    const braText     = b => `${COLOR_LABELS[b.color] ?? ''} · מידה ${b.size ?? ''}`;
+    const idSuffix    = i => i === 0 ? '' : '-2';
     let toastTimer       = null;
 
     const COLOR_LABELS = {
@@ -1381,81 +1451,95 @@
     const thumbBtns          = document.querySelectorAll('.thumb-btn');
     const heroProductImg     = document.getElementById('hero-product-img');
     const productMainImg     = document.getElementById('product-main-img');
-    const selectedColorLabel = document.getElementById('selected-color-label');
 
-    swatchBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedColor = btn.dataset.color;
-        swatchBtns.forEach(b => b.classList.remove('selected'));
-        updateThumbRings();
-        btn.classList.add('selected');
-        selectedColorLabel.textContent = COLOR_LABELS[selectedColor] ?? '';
-        const img = PRODUCT_IMGS[selectedColor] ?? PRODUCT_IMGS.default;
-        productMainImg.src = img;
-        if (heroProductImg) heroProductImg.src = img;
-        clearError('color-error');
-        updateSizeAvailability();
-        updateWhatsAppLinks();
+    function selectColor(i, color) {
+      selections[i].color = color;
+      shownColor = color;
+      swatchBtns.forEach(b => {
+        if (+b.dataset.item === i) b.classList.toggle('selected', b.dataset.color === color);
       });
-    });
+      document.getElementById('selected-color-label' + idSuffix(i)).textContent = COLOR_LABELS[color] ?? '';
+      const img = PRODUCT_IMGS[color] ?? PRODUCT_IMGS.default;
+      productMainImg.src = img;
+      if (heroProductImg) heroProductImg.src = img;
+      updateThumbRings();
+      clearError('color-error' + idSuffix(i));
+      updateSizeAvailability();
+      updateWhatsAppLinks();
+    }
+    swatchBtns.forEach(btn =>
+      btn.addEventListener('click', () => selectColor(+btn.dataset.item, btn.dataset.color)));
 
     function updateThumbRings() {
-      thumbBtns.forEach(b => {
-        const on = b.dataset.color === selectedColor;
-        b.classList.toggle('selected', on);
-      });
+      thumbBtns.forEach(b => b.classList.toggle('selected', b.dataset.color === shownColor));
     }
 
-    thumbBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const matchingSwatch = document.querySelector(`.swatch-btn[data-color="${btn.dataset.color}"]`);
-        if (matchingSwatch) matchingSwatch.click();
-      });
-    });
+    // Thumbnails pick the first bra's color, or the second's if only that one is missing.
+    thumbBtns.forEach(btn => btn.addEventListener('click', () => {
+      const i = qty === 2 && selections[0].color && !selections[1].color ? 1 : 0;
+      selectColor(i, btn.dataset.color);
+    }));
 
+    // Size L is not made in white.
     function updateSizeAvailability() {
-      const lBtn = document.querySelector('.size-btn[data-size="L"]');
-      if (!lBtn) return;
-      if (selectedColor === 'white') {
-        lBtn.classList.add('size-hidden');
-        if (selectedSize === 'L') {
-          selectedSize = null;
-          document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      selections.forEach((bra, i) => {
+        const lBtn = document.querySelector(`.size-btn[data-item="${i}"][data-size="L"]`);
+        const noL = bra.color === 'white';
+        lBtn.classList.toggle('size-hidden', noL);
+        if (noL && bra.size === 'L') {
+          bra.size = null;
+          lBtn.classList.remove('selected');
         }
-      } else {
-        lBtn.classList.remove('size-hidden');
-      }
+      });
     }
 
     // ── Size buttons ───────────────────────────────────
     const sizeBtns = document.querySelectorAll('.size-btn');
     sizeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        selectedSize = btn.dataset.size;
-        sizeBtns.forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        clearError('size-error');
+        const i = +btn.dataset.item;
+        selections[i].size = btn.dataset.size;
+        sizeBtns.forEach(b => { if (+b.dataset.item === i) b.classList.toggle('selected', b === btn); });
+        clearError('size-error' + idSuffix(i));
         updateWhatsAppLinks();
       });
     });
 
+    // ── Package toggle (single / bundle of two) ────────
+    const packageBtns = document.querySelectorAll('.package-btn');
+    function updatePackage(n) {
+      qty = n;
+      packageBtns.forEach(b => {
+        const on = +b.dataset.qty === n;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on);
+      });
+      document.getElementById('bra-2').classList.toggle('hidden', n !== 2);
+      document.getElementById('item-title-1').classList.toggle('hidden', n !== 2);
+      document.getElementById('buy-price').textContent = `₪${PRODUCT_PRICES[n]}`;
+      updatePrices();
+    }
+    packageBtns.forEach(btn => btn.addEventListener('click', () => updatePackage(+btn.dataset.qty)));
+
+    function updatePrices() {
+      const price = `₪${orderTotal()}`;
+      ['price-total', 'sticky-price', 'modal-price-label', 'bit-price'].forEach(id => {
+        document.getElementById(id).textContent = price;
+      });
+      updateWhatsAppLinks();
+    }
+
     // ── Delivery toggle ────────────────────────────────
-    const deliveryBtns    = document.querySelectorAll('.delivery-btn');
+    const deliveryBtns    = document.querySelectorAll('.delivery-btn[data-delivery]');
     const shippingFields  = document.getElementById('shipping-fields');
     const pickupFields    = document.getElementById('pickup-fields');
-    const priceTotal      = document.getElementById('price-total');
 
     function updateDelivery(type) {
       deliveryType = type;
       deliveryBtns.forEach(b => b.classList.toggle('active', b.dataset.delivery === type));
       shippingFields.classList.toggle('hidden', type !== 'pickup');
       pickupFields.classList.toggle('hidden', type !== 'selfpickup');
-      const price = type === 'pickup' ? '₪295' : type === 'selfpickup' ? '₪250' : '₪270';
-      priceTotal.textContent = price;
-      document.getElementById('sticky-price').textContent = price;
-      document.getElementById('modal-price-label').textContent = price;
-      document.getElementById('bit-price').textContent = price;
-      updateWhatsAppLinks();
+      updatePrices();
     }
     deliveryBtns.forEach(btn => btn.addEventListener('click', () => updateDelivery(btn.dataset.delivery)));
 
@@ -1467,10 +1551,11 @@
 
     function updateWhatsAppLinks() {
       let msg;
-      if (selectedColor && selectedSize) {
-        const deliveryLabel = deliveryType === 'pickup' ? 'משלוח לבית' : deliveryType === 'selfpickup' ? 'איסוף עצמי' : 'נקודת איסוף';
-        const price         = deliveryType === 'pickup' ? '₪295' : deliveryType === 'selfpickup' ? '₪250' : '₪270';
-        msg = `היי אודיה! רוצה להזמין 😊\n👗 צבע: ${COLOR_LABELS[selectedColor]}\n📏 מידה: ${selectedSize}\n🚚 משלוח: ${deliveryLabel} (${price})`;
+      if (allChosen()) {
+        const items = qty === 2
+          ? `🎁 מארז שתי חזיות\n` + selections.map((b, i) => `👗 חזייה ${i + 1}: ${COLOR_LABELS[b.color]}, מידה ${b.size}`).join('\n')
+          : `👗 צבע: ${COLOR_LABELS[selections[0].color]}\n📏 מידה: ${selections[0].size}`;
+        msg = `היי אודיה! רוצה להזמין 😊\n${items}\n🚚 משלוח: ${DELIVERY_LABELS[deliveryType]} (סה"כ ₪${orderTotal()})`;
       } else {
         msg = WA_FALLBACK;
       }
@@ -1501,13 +1586,16 @@
     const buyNowBtn    = document.getElementById('buy-now-btn');
 
     function openModal(triggerBtn) {
-      if (!selectedColor || !selectedSize) {
-        if (!selectedColor) showError('color-error');
-        if (!selectedSize)  showError('size-error');
+      if (!allChosen()) {
+        chosenBras().forEach((bra, i) => {
+          if (!bra.color) showError('color-error' + idSuffix(i));
+          if (!bra.size)  showError('size-error' + idSuffix(i));
+        });
         const shakeTarget = (triggerBtn instanceof Element) ? triggerBtn : buyNowBtn;
         shakeTarget.classList.add('shake');
         shakeTarget.addEventListener('animationend', () => shakeTarget.classList.remove('shake'), { once: true });
-        document.getElementById('buy').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const missing = chosenBras().findIndex(b => !b.color || !b.size);
+        document.getElementById(`bra-${missing + 1}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       updateModalSummary();
@@ -1534,13 +1622,17 @@
     }
 
     function updateModalSummary() {
-      const hex = COLOR_HEX[selectedColor] ?? '#9A9A9A';
-      document.getElementById('modal-color-dot').style.background  = hex;
-      document.getElementById('modal-color-dot2').style.background = hex;
-      const summary = `${COLOR_LABELS[selectedColor] ?? ''} · מידה ${selectedSize ?? ''}`;
-      document.getElementById('modal-summary-text').textContent   = summary;
-      document.getElementById('modal-variant-label').textContent  = summary;
-      document.getElementById('modal-price-label').textContent    = deliveryType === 'pickup' ? '₪295' : deliveryType === 'selfpickup' ? '₪250' : '₪270';
+      ['modal-color-dot', 'modal-color-dot2'].forEach(id => {
+        const second = document.getElementById(id + '-b');
+        document.getElementById(id).style.background = COLOR_HEX[selections[0].color];
+        second.style.display = qty === 2 ? '' : 'none';
+        second.classList.toggle('hidden', qty !== 2);
+        if (qty === 2) second.style.background = COLOR_HEX[selections[1].color];
+      });
+      const summary = chosenBras().map(braText).join(' + ');
+      document.getElementById('modal-summary-text').textContent  = summary;
+      document.getElementById('modal-variant-label').textContent = summary;
+      document.getElementById('modal-product-label').textContent = productName();
     }
 
     buyNowBtn.addEventListener('click', openModal);
@@ -1620,8 +1712,9 @@
         phone:        document.getElementById('f-phone').value.trim(),
         email:        document.getElementById('f-email').value.trim(),
         deliveryType,
-        color:        selectedColor,
-        size:         selectedSize,
+        // Bundles are stored in order, e.g. color "gray + white", size "M + XL".
+        color:        chosenBras().map(b => b.color).join(' + '),
+        size:         chosenBras().map(b => b.size).join(' + '),
       };
       if (deliveryType === 'pickup') {
         payload.address = document.getElementById('f-address').value.trim();
@@ -1631,12 +1724,8 @@
         payload.pickupLocation = document.getElementById('f-pickup').value;
       }
 
-      const orderValue =
-        deliveryType === 'pickup'     ? 295 :
-        deliveryType === 'selfpickup' ? 250 : 270;
-      const deliveryLabel =
-        deliveryType === 'pickup'     ? 'משלוח לבית' :
-        deliveryType === 'selfpickup' ? 'איסוף עצמי' : 'נקודת איסוף';
+      const orderValue    = orderTotal();
+      const deliveryLabel = DELIVERY_LABELS[deliveryType];
 
       try {
         const { error } = await _supabase
@@ -1667,7 +1756,7 @@
             name:       payload.name,
             phone:      payload.phone,
             email:      payload.email,
-            color:      COLOR_LABELS[payload.color] || payload.color,
+            color:      chosenBras().map(b => COLOR_LABELS[b.color]).join(' + '),
             size:       payload.size,
             delivery:   deliveryLabel,
             address:    addressLine,
@@ -1683,8 +1772,8 @@
             value:    orderValue,
             currency: 'ILS',
             items: [{
-              item_name:    'חזיית הנקה Flow Mama',
-              item_variant: `${COLOR_LABELS[selectedColor]} / מידה ${selectedSize}`,
+              item_name:    productName(),
+              item_variant: chosenBras().map(b => `${COLOR_LABELS[b.color]} / מידה ${b.size}`).join(' + '),
               price:        orderValue,
               quantity:     1,
             }],
@@ -1698,17 +1787,17 @@
         closeModal();
         showToast('success', 'ההזמנה נשלחה! 🎉 ניצור איתך קשר בקרוב.');
         orderForm.reset();
-        selectedColor = null;
-        selectedSize  = null;
+        selections.forEach(b => { b.color = null; b.size = null; });
+        shownColor = null;
         swatchBtns.forEach(b => b.classList.remove('selected'));
         sizeBtns.forEach(b => b.classList.remove('selected'));
-        document.getElementById('selected-color-label').textContent = '';
+        ['selected-color-label', 'selected-color-label-2'].forEach(id => { document.getElementById(id).textContent = ''; });
         productMainImg.src = PRODUCT_IMGS.default;
         updateThumbRings();
         updateSizeAvailability();
         ['f-address','f-city','f-postal','f-pickup'].forEach(id => document.getElementById(id).classList.remove('error'));
+        updatePackage(1);
         updateDelivery('shipping');
-        updateWhatsAppLinks();
       } catch (err) {
         console.error('Order submit failed:', err);
         showToast('error', 'אופס, משהו השתבש בשליחת ההזמנה 😔 נסי שוב בעוד רגע, או שלחי לנו הודעה בוואטסאפ ונטפל בזה מיד.');
