@@ -527,7 +527,7 @@
     .item-title { font-family: 'Frank Ruhl Libre', serif; font-size: 1.3rem; font-weight: 500; color: var(--navy); margin-bottom: 1.1rem; }
     .item-size { margin-top: 1.5rem; }
     #modal-color-dot, #modal-color-dot-b, #modal-color-dot2, #modal-color-dot2-b { flex-shrink: 0; box-shadow: 0 0 0 1px rgba(42,75,124,0.25); }
-    .delivery-btn .save { display: block; font-size: 0.8rem; font-weight: 400; color: var(--gold-deep); }
+    .delivery-btn .note { display: block; font-size: 0.8rem; font-weight: 400; color: var(--gold-deep); }
 
     .delivery-list { display: grid; gap: 0.6rem; }
     .delivery-btn {
@@ -1007,7 +1007,7 @@
             <p class="opt-label">כמות</p>
             <div class="delivery-list">
               <button type="button" class="delivery-btn package-btn active" data-qty="1" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span class="lbl">חזייה אחת</span> <span class="amt">₪250</span></button>
-              <button type="button" class="delivery-btn package-btn" data-qty="2" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">מארז שתי חזיות <span class="save">חיסכון של ₪60</span></span> <span class="amt">₪440</span></button>
+              <button type="button" class="delivery-btn package-btn" data-qty="2" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">מארז שתי חזיות <span class="note">המשלוח עלינו</span></span> <span class="amt">₪440</span></button>
             </div>
           </div>
 
@@ -1159,6 +1159,7 @@
             </a>
             <div class="font-body text-xs text-muted space-y-1" style="padding-top:0.5rem;">
               <p>נקודת איסוף ₪20 | משלוח לבית ₪45 | איסוף עצמי חינם</p>
+              <p>במארז שתי חזיות המשלוח חינם</p>
               <p>ירושלים · מבשרת ציון · טל שחר</p>
             </div>
           </div>
@@ -1386,7 +1387,9 @@
     const DELIVERY_PRICES = { pickup: 45, shipping: 20, selfpickup: 0 };
     const DELIVERY_LABELS = { pickup: 'משלוח לבית', shipping: 'נקודת איסוף', selfpickup: 'איסוף עצמי' };
 
-    const orderTotal  = () => PRODUCT_PRICES[qty] + DELIVERY_PRICES[deliveryType];
+    // Delivery is free for the bundle of two.
+    const deliveryPrice = type => qty === 2 ? 0 : DELIVERY_PRICES[type];
+    const orderTotal  = () => PRODUCT_PRICES[qty] + deliveryPrice(deliveryType);
     const chosenBras  = () => selections.slice(0, qty);
     const allChosen   = () => chosenBras().every(b => b.color && b.size);
     const productName = () => qty === 2 ? 'מארז שתי חזיות Flow Mama' : 'חזיית הנקה Flow Mama';
@@ -1523,6 +1526,10 @@
 
     function updatePrices() {
       const price = `₪${orderTotal()}`;
+      deliveryBtns.forEach(b => {
+        const cost = deliveryPrice(b.dataset.delivery);
+        b.querySelector('.amt').textContent = cost ? `₪${cost}` : 'חינם';
+      });
       ['price-total', 'sticky-price', 'modal-price-label', 'bit-price'].forEach(id => {
         document.getElementById(id).textContent = price;
       });
