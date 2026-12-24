@@ -15,7 +15,7 @@ A single-page Hebrew (RTL) e-commerce website for **Flow Mama** — a premium nu
 - **Delivery:** Self pickup free (total ₪250 — Jerusalem, Mevasseret Zion, Tal Shahar) | Collection point ₪20 (total ₪270) | Home delivery ₪45 (total ₪295)
 
 - **Sizing:** order by current shirt size (M 38–40, L 40–42, XL 42–44), and buy only after the birth
-- **Exchanges / returns:** size exchange — customer pays shipping; return — no shipping fee
+- **Exchanges / returns:** within 14 days of receipt, unworn and unwashed; size exchange — customer pays shipping; return — no shipping fee
 
 ---
 
@@ -52,7 +52,8 @@ Flow-Mama/
 │   ├── white.JPG       # Product photo — white color
 │   ├── yallow.JPG      # Product photo — yellow color
 │   ├── pic_1–18.JPG    # Lifestyle photos (hero gallery)
-│   ├── movie.mp4       # Product demo video
+│   ├── web/            # Light WebP + compressed video — THIS is what the page loads ("-s" = small)
+│   ├── movie.mp4       # Product demo video (original)
 │   └── bit.jpeg        # BIT payment QR code
 ├── recomends/          # Customer recommendation screenshots
 │   ├── recomend1–3.jpeg
