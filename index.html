@@ -445,8 +445,8 @@
     .testi-card { flex: 0 0 90%; scroll-snap-align: center; }
     .testi-card img { width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: var(--sh-1); }
     @media (min-width: 768px) {
-      .testi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; overflow: visible; padding: 0; margin-inline: calc((100% - min(1340px, 100vw - 2 * var(--gutter))) / 2); }
-      .testi-card { flex: none; }
+      .testi-row { display: block; columns: 3; column-gap: 1.75rem; overflow: visible; padding: 0; margin-inline: calc((100% - min(1340px, 100vw - 2 * var(--gutter))) / 2); }
+      .testi-card { break-inside: avoid; padding-bottom: 1.75rem; }
     }
     .audio-card { width: 100%; max-width: 420px; margin: 1.5rem auto 0; padding: 1rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
     .audio-card audio { width: 100%; accent-color: var(--navy); }
@@ -867,10 +867,22 @@
           <img src="picture/web/recomend1.webp" alt="המלצת לקוחה על חזיית הנקה Flow Mama עם כיס פטנט — ביקורת 5 כוכבים" width="900" height="761" loading="lazy" decoding="async">
         </div>
         <div class="testi-card">
+          <img src="picture/web/recomend5.webp" alt="המלצת לקוחה עם חזיית הנקה Flow Mama בצהוב בננה: טוב עפתי בשמיים, אני רוצה עוד" width="900" height="996" loading="lazy" decoding="async">
+        </div>
+        <div class="testi-card">
+          <img src="picture/web/recomend4.webp" alt="המלצת לקוחה: שתדעי שכל פעם שאני לובשת את החזייה שלך, אני מרגישה סקסית" width="900" height="241" loading="lazy" decoding="async">
+        </div>
+        <div class="testi-card">
           <img src="picture/web/recomend2.webp" alt="חוות דעת על חזיית הנקה Flow Mama 92% כותנה — לקוחה מרוצה" width="791" height="900" loading="lazy" decoding="async">
         </div>
         <div class="testi-card">
           <img src="picture/web/recomend3-crop.webp" alt="לקוחה ממליצה על חזיית הנקה Flow Mama — נוחה לשינה ולהנקה" width="756" height="703" loading="lazy" decoding="async">
+        </div>
+        <div class="testi-card">
+          <img src="picture/web/recomend6.webp" alt="המלצת לקוחה מאיטליה עם חזיית הנקה Flow Mama אפורה: איזה מדהים זה מחזיק את השד וכמה קל ונוח לשלוף כדי להניק" width="900" height="1215" loading="lazy" decoding="async">
+        </div>
+        <div class="testi-card">
+          <img src="picture/web/recomend7.webp" alt="המלצת לקוחה: החזייה שלך זה הדבר הכי טוב בעולם, היא הצילה אותנו במטוס מרוב שהיא נוחה וקלה לתפעול" width="900" height="353" loading="lazy" decoding="async">
         </div>
       </div>
 
