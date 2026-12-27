@@ -6,7 +6,7 @@ import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 const WEBHOOK_SECRET = Deno.env.get("WEBHOOK_SECRET");
 const GMAIL_USER = Deno.env.get("GMAIL_USER")!;
 const GMAIL_APP_PASSWORD = Deno.env.get("GMAIL_APP_PASSWORD")!;
-const RECIPIENTS = ["o.woolfson@gmail.com"];
+const RECIPIENTS = ["odeya265@gmail.com"];
 
 // Keep ASCII-only: denomailer corrupts long Hebrew subjects (see send-order-email).
 const SUBJECT = "Flow Mama - New Question";
