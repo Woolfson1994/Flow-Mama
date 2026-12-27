@@ -108,6 +108,7 @@ git push origin main
 - **Orders table columns:** `name`, `phone`, `email`, `delivery_type`, `address`, `city`, `postal`, `pickup_location`, `color`, `size`, `total_price`, `status`, `created_at`
 - **`delivery_type` values:** `נקודת איסוף`, `משלוח לבית`, or `איסוף עצמי` (self pickup — location stored in `pickup_location`)
 - **Heads-up for developers:** in the `index.html` JS, `deliveryType === 'pickup'` means **home delivery**, `'shipping'` means collection point, and `'selfpickup'` means self pickup. Totals come from `PRODUCT_PRICES` + `DELIVERY_PRICES`; the prices written in the HTML (and the JSON-LD) must be updated alongside them.
+- **Questions form** (`#ask`): saved to the `questions` table (`name`, `contact`, `message`; anon insert-only, max 30/hour) and emailed by the `send-question-email` Edge Function; change the recipient in its `RECIPIENTS`
 - **Bundle orders** are one row: `color` = `gray + white`, `size` = `M + XL` (same order), `total_price` = 440 (delivery is free).
 
 ---
