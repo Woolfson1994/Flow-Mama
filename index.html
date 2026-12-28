@@ -484,7 +484,6 @@
     .size-btn.selected { background: var(--navy); color: var(--cream-light); border-color: var(--navy); }
     .size-btn:active { transform: scale(0.96); }
     .size-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
-    .size-btn.size-hidden { display: none !important; }
     #size-guide { background: var(--cream); border-radius: 44px 58px 48px 62px; padding: 1.7rem 1.9rem; margin-block: 0.75rem 1rem; color: var(--ink); }
     .guide-title { font-family: 'Bellefair', serif; font-size: 1.6rem; font-weight: 400; color: var(--navy); line-height: 1.3; margin-bottom: 0.6rem; }
     .guide-list { list-style: disc; padding-inline-start: 1.15rem; font-size: 1.05rem; line-height: 1.65; }
@@ -1474,7 +1473,6 @@
       if (heroProductImg) heroProductImg.src = img;
       updateThumbRings();
       clearError('color-error' + idSuffix(i));
-      updateSizeAvailability();
       updateWhatsAppLinks();
     }
     swatchBtns.forEach(btn =>
@@ -1489,19 +1487,6 @@
       const i = qty === 2 && selections[0].color && !selections[1].color ? 1 : 0;
       selectColor(i, btn.dataset.color);
     }));
-
-    // Size L is not made in white.
-    function updateSizeAvailability() {
-      selections.forEach((bra, i) => {
-        const lBtn = document.querySelector(`.size-btn[data-item="${i}"][data-size="L"]`);
-        const noL = bra.color === 'white';
-        lBtn.classList.toggle('size-hidden', noL);
-        if (noL && bra.size === 'L') {
-          bra.size = null;
-          lBtn.classList.remove('selected');
-        }
-      });
-    }
 
     // ── Size buttons ───────────────────────────────────
     const sizeBtns = document.querySelectorAll('.size-btn');
@@ -1808,7 +1793,6 @@
         ['selected-color-label', 'selected-color-label-2'].forEach(id => { document.getElementById(id).textContent = ''; });
         productMainImg.src = PRODUCT_IMGS.default;
         updateThumbRings();
-        updateSizeAvailability();
         ['f-address','f-city','f-postal','f-pickup'].forEach(id => document.getElementById(id).classList.remove('error'));
         updatePackage(1);
         updateDelivery('shipping');
