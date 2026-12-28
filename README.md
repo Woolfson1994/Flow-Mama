@@ -10,7 +10,7 @@ A single-page Hebrew (RTL) e-commerce website for **Flow Mama** — a premium nu
 
 - **Name:** חזיית הנקה Flow Mama
 - **Price:** ₪250 + delivery | Bundle of two (each with its own color + size): ₪440, delivery free
-- **Colors:** Gray, White, Yellow (banana), all in M, L, XL
+- **Colors:** Gray, White, Yellow (banana), in M, L, XL; sizes that ran out are listed in `SOLD_OUT` in `index.html`
 - **Sizes:** M, L, XL
 - **Delivery:** Self pickup free (total ₪250 — Jerusalem, Mevasseret Zion, Tal Shahar) | Collection point ₪20 (total ₪270) | Home delivery ₪45 (total ₪295)
 
